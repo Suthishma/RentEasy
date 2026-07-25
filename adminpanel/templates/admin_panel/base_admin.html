@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Panel — RentEasy{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style/admin.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">S</div>
+    <div class="logo-text">Rent<span>Easy</span></div>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <a href="{% url 'admin_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+      <span class="icon">⬛</span> Dashboard
+    </a>
+
+    <div class="nav-section-label">Management</div>
+    <a href="{% url 'manage_users' %}" class="nav-link {% if request.resolver_match.url_name == 'manage_users' %}active{% endif %}">
+      <span class="icon">👤</span> Users
+    </a>
+    <a href="{% url 'manage_owners' %}" class="nav-link {% if request.resolver_match.url_name == 'manage_owners' %}active{% endif %}">
+      <span class="icon">🏠</span> Owners
+    </a>
+    <a href="{% url 'manage_properties' %}" class="nav-link {% if request.resolver_match.url_name == 'manage_properties' %}active{% endif %}">
+      <span class="icon">🏢</span> Properties
+    </a>
+    <a href="{% url 'manage_bookings' %}" class="nav-link {% if request.resolver_match.url_name == 'manage_bookings' %}active{% endif %}">
+      <span class="icon">📅</span> Bookings
+    </a>
+
+    <div class="nav-section-label">System</div>
+   
+   
+
+    <a href="{% url 'admin_profile' %}" class="nav-link">
+       <span class="icon">👤</span> Profile
+    </a>
+
+    <a href="{% url 'admin_change_password' %}" class="nav-link">
+      <span class="icon">🔒</span> Change Password
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="{% url 'logout' %}" class="logout-btn btn-primary" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;">
+      <span>🚪</span> Logout
+    </a>
+    <div class="admin-profile">
+      <div class="avatar">{{ request.user.username|slice:":2"|upper }}</div>
+      <div class="admin-info">
+        <div class="admin-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+        <div class="admin-role">
+          {% if request.user.is_superuser %}super_admin{% else %}staff_admin{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="main-wrap">
+  <header class="topbar">
+    <div class="topbar-title">{% block page_title %}Dashboard{% block title_suffix %}{% endblock %}{% endblock %}</div>
+    <div class="topbar-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Quick search across platform...">
+    </div>
+  </header>
+
+  <main class="page-content">
+    {% if messages %}
+      <div class="messages-container" style="margin-bottom: 20px;">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}" style="padding: 12px; border-radius: 6px; background-color: #f8d7da; color: #721c24; margin-bottom: 8px;">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════════
+     Replace your existing <footer> in base_admin.html
+     Place right after </main>, before closing </div> of .main-wrap
+     ═══════════════════════════════════════════════════ -->
+
+
+
+</div>
+
+
+
+{% block extra_js %}{% endblock %}
+
+
+
+</body>
+</html>

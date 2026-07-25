@@ -1,0 +1,184 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}{{ owner.full_name }} — Host Management Studio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'style/owner_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="owner-detail-container">
+
+    <!-- TOP NAVIGATION & STATUS COMMAND DECK -->
+    <div class="owner-header-bar">
+        <div>
+            <a href="{% url 'manage_owners' %}" class="back-directory-link">← Back to Owners Management</a>
+            <div class="title-identity-group">
+                <div class="identity-avatar">{{ owner.full_name|first|upper }}</div>
+                <div>
+                    <h1 class="owner-main-title">{{ owner.full_name }}</h1>
+                    <p class="owner-meta-subtext">Host Registry ID: #OWN-00{{ owner.id }} • Joined {{ owner.user.date_joined|date:"M d, Y" }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-action-cluster">
+            {% if owner.user.is_active %}
+                <span class="status-badge state-active">Active Portfolio</span>
+            {% else %}
+                <span class="status-badge state-suspended">Account Suspended</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- FEEDBACK TOASTS -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert-banner banner-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- METRICS HUD -->
+    <div class="metrics-summary-hud">
+        <div class="hud-card">
+            <span class="hud-label">Managed Properties</span>
+            <span class="hud-value">{{ owner.property_count }}</span>
+        </div>
+        <div class="hud-card">
+            <span class="hud-label">Total Volume Bookings</span>
+            <span class="hud-value">{{ owner.booking_count }}</span>
+        </div>
+        <div class="hud-card highlight-financial">
+            <span class="hud-label">Aggregated Revenue Earned</span>
+            <span class="hud-value">₹{{ owner.total_revenue|default:0 }}</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTROL LANDSCAPE GRID -->
+    <div class="detail-split-landscape">
+        
+        <!-- LEFT PRIMARY WORKSTREAM COLUMN -->
+        <div class="primary-stream">
+            
+            <!-- MANAGED LISTINGS COMPONENT -->
+            <div class="component-card">
+                <h3 class="component-title">🏠 Active Property Portfolio</h3>
+                <div class="nested-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property Name</th>
+                                <th>Location</th>
+                                <th>Monthly Rent</th>
+                                <th>Active Leases</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for property in properties %}
+                            <tr>
+                                <td><strong>{{ property.title }}</strong></td>
+                                <td>{{ property.location }}, {{ property.district }}</td>
+                                <td class="financial-text">₹{{ property.price }}</td>
+                                <td><span class="inline-count-tag">{{ property.active_bookings }}</span></td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="empty-table-placeholder">No properties registered by this user account.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BOOKING HISTORY SUBSYSTEM -->
+            <div class="component-card">
+                <h3 class="component-title">📋 Incoming Bookings Stream (Recent)</h3>
+                <div class="nested-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tenant</th>
+                                <th>Property Assets</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr>
+                                <td><small class="mono-id">#BK{{ booking.id }}</small></td>
+                                <td>{{ booking.tenant.username }}</td>
+                                <td>{{ booking.property.title }}</td>
+                                <td>
+                                    <span class="mini-badge-status status-{{ booking.status }}">
+                                        {{ booking.status|title }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="empty-table-placeholder">No booking requests processed by this host.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDEBAR COMMAND & METADATA COLUMN -->
+        <div class="sidebar-stream">
+            
+            <!-- OPERATIONS CONTROL BOARD -->
+            <div class="sidebar-card action-panel-card">
+                <h4 class="sidebar-title">Administrative Operations</h4>
+                <p class="panel-warning-text">Altering owner access rules modifies live property states and visibility metrics across user directories.</p>
+                
+                <form method="POST" class="operations-action-form">
+                    {% csrf_token %}
+                    
+                    
+
+                    {% if owner.user.is_active %}
+                    <button type="submit" name="admin_action" value="suspend" class="action-btn btn-danger">
+                        🚫 Suspend Host Account
+                    </button>
+                    {% else %}
+                    <button type="submit" name="admin_action" value="activate" class="action-btn btn-success">
+                        ⚡ Reactivate Account Access
+                    </button>
+                    {% endif %}
+                </form>
+            </div>
+
+            <!-- CORE META ATTRIBUTES CARD -->
+            <div class="sidebar-card information-card">
+                <h4 class="sidebar-title">Profile Context Metadata</h4>
+                <div class="meta-profile-list">
+                    <div class="meta-item">
+                        <label>Registered System Email</label>
+                        <span>{{ owner.user.email }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <label>Verified Contact Line</label>
+                        <span>{{ owner.phone|default:"No Phone Provided" }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <label>Geographic Hub Base</label>
+                        <span>{{ owner.location|default:"Not Configured" }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <label>Assigned System Role</label>
+                        <span class="role-tag-highlight">{{ owner.role|upper }}</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Overview — RentEasy Admin{% endblock %}
+{% block page_title %}Overview{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'style/admin_dash.css' %}">
+
+
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1>Platform Metrics</h1>
+    <p>Welcome back, <strong>{{ request.user.username }}</strong>. Real-time operations snapshot for today.</p>
+  </div>
+  <div class="page-header-right">
+    <span style="font-size:0.8rem; color:var(--text-muted);">System Health: <strong style="color:#10b981;">● Online</strong></span>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card amber">
+    <div class="stat-icon">👤</div>
+    <div class="stat-value">{{ total_users|default:"0" }}</div>
+    <div class="stat-label">Total Users</div>
+  </div>
+
+  <div class="stat-card green">
+    <div class="stat-icon">🏠</div>
+    <div class="stat-value">{{ total_owners|default:"0" }}</div>
+    <div class="stat-label">Total Owners</div>
+  </div>
+
+  <div class="stat-card blue">
+    <div class="stat-icon">🏢</div>
+    <div class="stat-value">{{ total_properties|default:"0" }}</div>
+    <div class="stat-label">Total Properties</div>
+  </div>
+
+  <div class="stat-card purple">
+    <div class="stat-icon">📅</div>
+    <div class="stat-value">{{ total_bookings|default:"0" }}</div>
+    <div class="stat-label">Total Bookings</div>
+  </div>
+
+  <div class="stat-card red">
+    <div class="stat-icon">⏳</div>
+    <div class="stat-value">{{ pending_approval_count|default:"0" }}</div>
+    <div class="stat-label">Pending Approvals</div>
+    <div class="stat-change {% if pending_approval_count > 0 %}down{% endif %}">
+      {% if pending_approval_count > 0 %}▼ Action Required{% else %}✓ All Clear{% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-split">
+  
+  <div class="panel-card">
+    <div class="panel-header">
+      <h3>Properties Pending Verification</h3>
+      <a href="" style="color: #3b82f6; font-size: 0.85rem; font-weight: 600; text-decoration: none;">View All</a>
+    </div>
+    
+    <div class="data-table-wrapper">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Property Title</th>
+            <th>Owner</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for property in pending_properties_list %}
+          <tr>
+            <td><strong>{{ property.title }}</strong></td>
+            <td>{{ property.owner.userprofile.full_name }}</td>
+            <td>{{ property.location }}</td>
+            <td><span class="status-badge pending">{{ property.get_status_display }}</span></td>
+            <td><a href="{% url 'admin_property_detail' property.id %}"
+           class="btn-action">
+            Review
+        </a></td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5">No pending properties found</td>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- <div class="panel-card">
+    <div class="panel-header">
+      <h3>Quick Actions</h3>
+    </div>
+    <div class="quick-actions-list">
+      <a href="" class="action-item-btn">
+        <div class="action-item-icon">🛡️</div>
+        <span>Investigate Fraud Alerts</span>
+      </a>
+      <a href="" class="action-item-btn">
+        <div class="action-item-icon">⚙️</div>
+        <span>Global Platform Settings</span>
+      </a>
+      <a href="" class="action-item-btn">
+        <div class="action-item-icon">📊</div>
+        <span>Export Financial Statement</span>
+      </a>
+    </div>
+  </div> -->
+
+</div>
+{% endblock %}

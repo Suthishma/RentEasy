@@ -1,0 +1,163 @@
+<!-- {% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login--RentEasy</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'style/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+     <section id="signin-section">
+    <div class="signin-wrapper">
+
+        <div class="signin-card">
+
+            <div class="signin-header">
+                <h2>Welcome Back</h2>
+                <p>Login to continue to RentEasy</p>
+            </div>
+
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-danger">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+    <div class="input-content">
+        <label>Email Address</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="input-content">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn search-btn">
+        Login
+    </button>
+</form>
+<div class="auth-switch">
+                    <p>Don’t have an account?
+                        <a href="{% url 'register' %}">Sign up</a>
+                    </p>
+                </div>
+
+        </div>
+
+    </div>
+</section>
+    <script src="{% static 'scripts/script.js' %}"></script>
+</body>
+</html> -->
+
+
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login--RentEasy</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'style/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+     <section id="signin-section">
+    <div class="signin-wrapper">
+
+        <div class="signin-card-split">
+
+            <!-- Left branded panel -->
+            <div class="signin-brand-panel">
+                <div class="signin-brand-top">
+                    <h2 class="signin-brand-logo">Rent<span>Easy</span> 🏠</h2>
+                    <p class="signin-brand-tag">Renting made simple</p>
+                </div>
+
+                <div class="signin-brand-mid">
+                    <h1 class="signin-brand-heading">Welcome back to a smarter way to rent.</h1>
+                    <p class="signin-brand-sub">Sign in to manage your bookings, properties, and everything in between.</p>
+
+                    <ul class="signin-brand-features">
+                        <li><i class="fas fa-circle-check"></i> Browse verified rental properties</li>
+                        <li><i class="fas fa-circle-check"></i> Manage bookings in one dashboard</li>
+                        <li><i class="fas fa-circle-check"></i> Trusted by tenants and owners alike</li>
+                    </ul>
+                </div>
+
+                <div class="signin-brand-bottom">
+                    <p>New to RentEasy? <a href="{% url 'register' %}">Create an account</a></p>
+                </div>
+            </div>
+
+            <!-- Right form panel -->
+            <div class="signin-form-panel">
+
+                <div class="signin-header">
+                    <h2>Welcome Back</h2>
+                    <p>Login to continue to RentEasy</p>
+                </div>
+
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-danger">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+    <div class="input-content">
+        <label>Email Address</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="input-content">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn search-btn">
+        Login
+    </button>
+</form>
+<div class="auth-switch">
+                    <p>Don’t have an account?
+                        <a href="{% url 'register' %}">Sign up</a>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+    <script src="{% static 'scripts/script.js' %}"></script>
+</body>
+</html>

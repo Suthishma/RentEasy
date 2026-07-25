@@ -1,0 +1,197 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Manage Properties — RentEasy Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'style/admin_manage_properties.css ' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Page Sub-Header Metrics Strip -->
+<div style="margin-bottom: 1.5rem;">
+  <h1 style="font-size: 1.75rem; font-weight: 700; color: #0f172a; letter-spacing: -0.02em;">Manage Properties</h1>
+  <p style="color: #64748b; font-size: 0.95rem; margin-top: 0.25rem;">Approve, reject, evaluate, and track real estate asset profiles across the ecosystem.</p>
+</div>
+
+<!-- Operational High-Fidelity Stats Bar -->
+<div class="stats-five-grid">
+  <div class="stat-mini-card blue">
+    <div class="stat-mini-icon">🏢</div>
+    <div class="stat-mini-meta">
+      <h3>{{ total_listings|default:"0" }}</h3>
+      <p>Total Listings</p>
+    </div>
+  </div>
+  <div class="stat-mini-card amber">
+    <div class="stat-mini-icon">⏳</div>
+    <div class="stat-mini-meta">
+      <h3>{{ pending_count|default:"0" }}</h3>
+      <p>Pending Review</p>
+    </div>
+  </div>
+  <div class="stat-mini-card green">
+    <div class="stat-mini-icon">✅</div>
+    <div class="stat-mini-meta">
+      <h3>{{ approved_count|default:"0" }}</h3>
+      <p>Approved Live</p>
+    </div>
+  </div>
+  <div class="stat-mini-card red">
+    <div class="stat-mini-icon">❌</div>
+    <div class="stat-mini-meta">
+      <h3>{{ rejected_count|default:"0" }}</h3>
+      <p>Rejected Profiles</p>
+    </div>
+  </div>
+  <div class="stat-mini-card purple">
+    <div class="stat-mini-icon">⭐</div>
+    <div class="stat-mini-meta">
+      <h3>{{ avg_rating }}</h3>
+      <p>Avg Score</p>
+    </div>
+  </div>
+</div>
+
+<!-- Main Directory Controls Component Card Container -->
+<div class="control-panel-card">
+  
+  <div class="directory-toolbar">
+    <!-- Live Fast String Input Pipeline Wrapper -->
+    <div class="search-input-wrapper">
+      <span class="icon">🔍</span>
+      <input type="text" id="directorySearch" onkeyup="executeDirectoryFilter()" placeholder="Filter properties by name or owner...">
+    </div>
+
+    <!-- Multi-Dimensional Selector Matrix Group -->
+    <div class="filter-controls-group">
+      <div class="tab-pills">
+        <button class="tab-pill active" data-filter="all" onclick="switchStatusTab(this)">All</button>
+        <button class="tab-pill" data-filter="pending" onclick="switchStatusTab(this)">Pending</button>
+        <button class="tab-pill" data-filter="approved" onclick="switchStatusTab(this)">Approved</button>
+        <button class="tab-pill" data-filter="rejected" onclick="switchStatusTab(this)">Rejected</button>
+      </div>
+
+      <select class="filter-select" id="typeSelectFilter" onchange="executeDirectoryFilter()">
+        <option value="all">All Subtypes</option>
+        <option value="villa">Villa</option>
+        <option value="apartment">Apartment</option>
+        <option value="homestay">Homestay</option>
+        <option value="resort">Resort</option>
+        <option value="cottage">Cottage</option>
+      </select>
+
+      <select class="filter-select" id="locationSelectFilter" onchange="executeDirectoryFilter()">
+        <option value="all">All Locations</option>
+        <option value="kerala">Kerala</option>
+        <option value="goa">Goa</option>
+        <option value="maharashtra">Maharashtra</option>
+        <option value="rajasthan">Rajasthan</option>
+        <option value="karnataka">Karnataka</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table Output Interface Module Container -->
+  <div class="table-wrapper">
+    <table class="directory-table">
+      <thead>
+        <tr>
+          <th style="width: 40px;"><input type="checkbox" style="cursor: pointer;"></th>
+          <th>Property Profiling Context</th>
+          <th>Asset Type</th>
+          <th>Geographic Location</th>
+          <th>Account Landlord</th>
+          <th>Valuation Rate</th>
+          <th>Status Track</th>
+          <th style="text-align: right;">Action Row Block</th>
+        </tr>
+      </thead>
+      <tbody id="directoryTableBody">
+        {% for property in properties %}
+        <tr class="property-row" 
+            data-status="{{ property.status|lower }}" 
+            data-type="{{ property.property_type|lower }}" 
+            data-location="{{ property.location|lower }} {{ property.district|lower }}">
+          <td><input type="checkbox" style="cursor: pointer;"></td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              {% if property.image %}
+                <img src="{{ property.image.url }}" style="width: 44px; height: 32px; object-fit: cover; border-radius: 6px; background: #f1f5f9;">
+              {% else %}
+                <div style="width: 44px; height: 32px; background: #f1f5f9; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">📷</div>
+              {% endif %}
+              <strong class="target-title-string" style="color: #0f172a; font-weight: 600;">{{ property.title }}</strong>
+            </div>
+          </td>
+          <td style="text-transform: capitalize;">{{ property.property_type }}</td>
+          <td>{{ property.location }}, <span style="color: #94a3b8; font-size: 0.8rem;">{{ property.district }}</span></td>
+          <td class="target-owner-string" style="font-size: 0.85rem; font-weight: 500;">{{ property.owner.userprofile.full_name|default:"Unassigned Identity" }}</td>
+          <td><strong style="color: #0f172a;">₹{{ property.price }}</strong><span style="color: #94a3b8; font-size: 0.75rem;">/night</span></td>
+          <td>
+            <span class="status-badge {{ property.status|lower }}">
+              {{ property.get_status_display }}
+            </span>
+          </td>
+          <td style="text-align: right;">
+            <!-- Redirect directly to the single detail review layout context -->
+            <a href="{% url 'admin_property_detail' property.id %}" class="btn-action-view">
+              👁️ View Details
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8" style="text-align: center; padding: 3rem 0; color: #94a3b8;">
+            📭 No data records match the active database pooling filters.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  let targetedStatusContext = 'all';
+
+  // State switching management execution
+  function switchStatusTab(selectedButton) {
+    document.querySelectorAll('.tab-pill').forEach(btn => btn.classList.remove('active'));
+    selectedButton.classList.add('active');
+    targetedStatusContext = selectedButton.getAttribute('data-filter');
+    executeDirectoryFilter();
+  }
+
+  // Instant real-time matrix client-side evaluation framework filter execution loop
+  function executeDirectoryFilter() {
+    const searchString = document.getElementById('directorySearch').value.toLowerCase();
+    const selectedType = document.getElementById('typeSelectFilter').value.toLowerCase();
+    const selectedLocation = document.getElementById('locationSelectFilter').value.toLowerCase();
+    const rows = document.querySelectorAll('.property-row');
+
+    rows.forEach(row => {
+      const rowStatus = row.getAttribute('data-status');
+      const rowType = row.getAttribute('data-type');
+      const rowLocation = row.getAttribute('data-location');
+      const textTitle = row.querySelector('.target-title-string').textContent.toLowerCase();
+      const textOwner = row.querySelector('.target-owner-string').textContent.toLowerCase();
+
+      // Check compliance flags across filtering vectors
+      const searchMatch = textTitle.includes(searchString) || textOwner.includes(searchString);
+      const statusMatch = (targetedStatusContext === 'all') || (rowStatus === targetedStatusContext);
+      const typeMatch = (selectedType === 'all') || (rowType === selectedType);
+      const locationMatch = (selectedLocation === 'all') || (rowLocation.includes(selectedLocation));
+
+      if (searchMatch && statusMatch && typeMatch && locationMatch) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>
+{% endblock %}

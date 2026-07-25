@@ -1,0 +1,153 @@
+{% extends 'admin_panel/base_admin.html' %}
+
+
+{% load static %}
+{% block title %}Bookings — RentEasy Admin{% endblock %}
+{% block page_title %}Bookings{% endblock %}
+
+{% block content %}
+
+
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>All Bookings</h1>
+        <p>Monitor, accept, and manage bookings across the platform</p>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="stat-card purple">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value" id="totalBookings">{{ total_bookings }}</div>
+        <div class="stat-label">Total Bookings</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="confirmedBookings">{{ approved_bookings }}</div>
+        <div class="stat-label">Accepted</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-value" id="ongoingBookings">{{ pending_bookings }}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">✗</div>
+        <div class="stat-value" id="cancelledBookings">{{ cancelled_bookings }}</div>
+        <div class="stat-label">Cancelled / Rejected</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" id="monthlyRevenue">₹{{ revenue }}</div>
+        <div class="stat-label">Revenue (Accepted)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="filter-bar">
+          <div class="tab-pills">
+            <!-- ↓ tabs now match actual status values stored in localStorage -->
+            <button class="tab-pill active" onclick="filterBookings('all',this)">All</button>
+            <button class="tab-pill" onclick="filterBookings('Pending',this)">Pending</button>
+            <button class="tab-pill" onclick="filterBookings('Accepted',this)">Accepted</button>
+            <button class="tab-pill" onclick="filterBookings('Rejected',this)">Rejected / Cancelled</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Tenant</th>
+              <th>Property</th>
+              <th>Move-in / Duration</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+{% for booking in bookings %}
+<tr>
+
+    <td>#BK{{ booking.id }}</td>
+
+    <td>
+        {{ booking.tenant.userprofile.full_name }}
+    </td>
+
+    <td>
+        {{ booking.property.title }}
+    </td>
+
+    <td>
+        {{ booking.move_in_date }}
+
+        {% if booking.duration %}
+            <br>
+            {{ booking.duration }}
+        {% endif %}
+    </td>
+
+    <td>
+        ₹{{ booking.property.price }}
+    </td>
+
+    <td>
+        {% if booking.status == "approved" %}
+            <span class="badge badge-green">
+                Approved
+            </span>
+
+        {% elif booking.status == "pending" %}
+            <span class="badge badge-amber">
+                Pending
+            </span>
+
+        {% else %}
+            <span class="badge badge-red">
+                Cancelled
+            </span>
+        {% endif %}
+    </td>
+
+    <td>
+        <a href="{% url 'admin_booking_detail' booking.id %}"
+   class="btn btn-ghost btn-sm">
+    View
+</a>
+    </td>
+
+</tr>
+
+{% empty %}
+<tr>
+    <td colspan="7" style="text-align:center;">
+        No bookings found
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+        </table>
+      </div>
+
+      <!-- <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--border)">
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" onclick="prevPage()">← Prev</button>
+          <button class="btn btn-ghost btn-sm" onclick="nextPage()">Next →</button>
+        </div>
+      </div> -->
+    </div>
+
+
+
+
+
+
+
+{% endblock %}

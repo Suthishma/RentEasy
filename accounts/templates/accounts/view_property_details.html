@@ -1,0 +1,316 @@
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ property.title }} — RentEasy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'style/owner_layout.css' %}">
+
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">Rent<span>Easy</span></h2>
+            <ul class="menu">
+                <li>
+                    <a href="{% url 'owner_dashboard' %}">
+                        <i class="fa-solid fa-house"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'add_property' %}">
+                        <i class="fa-solid fa-plus"></i> Add Property
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <i class="fa-solid fa-user"></i> Profile
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <a class="logout-btn" href="{% url 'logout' %}" style="text-decoration:none;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        
+
+        <div class="topbar">
+            <button class="mobile-menu-btn">
+    <i class="fa-solid fa-bars"></i>
+</button>
+            <div class="topbar-left">
+                <a href="{% url 'owner_dashboard' %}" class="topbar-back">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <div>
+                    <p class="topbar-label">PROPERTY MANAGEMENT</p>
+                    <h3>Property Details</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="vpd" style="padding:28px 32px 60px;">
+
+            <div class="vpd-title-row">
+                <div>
+                    <h1>{{ property.title }}</h1>
+                    <div class="vpd-meta">
+                        <span><i class="fa-solid fa-location-dot"></i>{{ property.location }}</span>
+                        <span><i class="fa-solid fa-map"></i>{{ property.district }}</span>
+                    </div>
+                </div>
+
+                <div class="vpd-title-actions">
+                    <p class="vpd-status
+                        {% if property.status == 'approved' %}is-approved{% endif %}
+                        {% if property.status == 'pending' %}is-pending{% endif %}
+                        {% if property.status == 'rejected' %}is-rejected{% endif %}
+                        {% if property.status == 'cancelled' %}is-cancelled{% endif %}">
+                        <i class="fa-solid fa-circle"></i>
+                        {{ property.status }}
+                    </p>
+                    <a href="{% url 'edit_property' property.id %}" class="vpd-edit-btn">
+                        <i class="fa-solid fa-pen"></i> Edit Property
+                    </a>
+                </div>
+            </div>
+
+            {% if property.image %}
+            <div class="vpd-hero">
+                <span class="vpd-hero-tag">Cover Image</span>
+                <img src="{{ property.image.url }}" onclick="vpdOpenLightbox(this.src)">
+                <div class="vpd-hero-price">
+                    <span class="amt">₹{{ property.price }}</span>
+                    <span class="per">/ month</span>
+                </div>
+            </div>
+            {% else %}
+            <div class="vpd-no-cover">No cover image uploaded</div>
+            {% endif %}
+
+            <div class="vpd-gallery-label">Gallery Images</div>
+            <div class="vpd-gallery">
+                {% for img in gallery_images %}
+                    <img src="{{ img.image.url }}" onclick="vpdOpenLightbox(this.src)">
+                {% empty %}
+                    <p class="vpd-gallery-empty">No gallery images available.</p>
+                {% endfor %}
+            </div>
+            <h3>Reviews</h3>
+
+{% for review in property.reviews.all %}
+
+<div class="review-box">
+
+    <strong>
+        {{ review.user.userprofile.full_name }}
+    </strong>
+
+    ⭐ {{ review.rating }}/5
+
+    <p>{{ review.comment }}</p>
+
+    {% if review.owner_reply %}
+<div class="alert alert-info mt-2">
+    <strong>Your Reply:</strong>
+    {{ review.owner_reply }}
+</div>
+{% endif %}
+
+</div>
+
+{% empty %}
+
+<p>No reviews yet.</p>
+
+{% endfor %}
+
+            <div class="vpd-specs">
+                <div class="vpd-spec">
+                    <i class="fa-solid fa-bed"></i>
+                    <div class="val">{{ property.bedrooms }}</div>
+                    <div class="lbl">Bedrooms</div>
+                </div>
+                <div class="vpd-spec">
+                    <i class="fa-solid fa-bath"></i>
+                    <div class="val">{{ property.bath }}</div>
+                    <div class="lbl">Bathrooms</div>
+                </div>
+                <div class="vpd-spec">
+                    <i class="fa-solid fa-vector-square"></i>
+                    <div class="val">{{ property.area }}</div>
+                    <div class="lbl">Sqft Area</div>
+                </div>
+                <div class="vpd-spec">
+                    <i class="fa-solid fa-users"></i>
+                    <div class="val">{{ property.guests }}</div>
+                    <div class="lbl">Max Guests</div>
+                </div>
+            </div>
+
+            <div class="vpd-layout">
+
+                <!-- MAIN COLUMN -->
+                <div class="vpd-main">
+
+                    <div class="vpd-section">
+                        <h2>About this home</h2>
+                        <p class="vpd-description">{{ property.description }}</p>
+                    </div>
+
+                    <div class="vpd-section">
+                        <h2>Additional Details</h2>
+                        <div class="vpd-details-grid">
+                            <div class="vpd-detail-item">
+                                <div class="k">Property Type</div>
+                                <div class="v">{{ property.property_type }}</div>
+                            </div>
+                            <div class="vpd-detail-item">
+                                <div class="k">BHK</div>
+                                <div class="v">{{ property.bhk }}</div>
+                            </div>
+                            <div class="vpd-detail-item">
+                                <div class="k">Security Deposit</div>
+                                <div class="v">₹{{ property.security_deposit }}</div>
+                            </div>
+                            <div class="vpd-detail-item">
+                                <div class="k">Availability</div>
+                                <div class="v">{{ property.availability }}</div>
+                            </div>
+                            <div class="vpd-detail-item full">
+                                <div class="k">Address</div>
+                                <div class="v">{{ property.address }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vpd-section">
+                        <h2>Features</h2>
+                        <ul class="vpd-chip-list">
+                            {% if property.furnished %}<li>Furnished</li>{% endif %}
+                            {% if property.parking %}<li>Parking</li>{% endif %}
+                            {% if property.wifi %}<li>WiFi</li>{% endif %}
+                            {% if property.balcony %}<li>Balcony</li>{% endif %}
+                            {% if property.ac %}<li>Air Conditioning</li>{% endif %}
+                            {% if property.lift %}<li>Lift</li>{% endif %}
+                            {% if property.pet_friendly %}<li>Pet Friendly</li>{% endif %}
+                            {% if property.power_backup %}<li>Power Backup</li>{% endif %}
+                        </ul>
+                    </div>
+
+                    <div class="vpd-section">
+                        <h2>Amenities</h2>
+                        <ul class="vpd-chip-list amenities">
+                            {% for amenity in property.amenities.all %}
+                                <li>{{ amenity.name }}</li>
+                            {% empty %}
+                                <li class="vpd-empty-note" style="background:none;border:none;padding:0;">No amenities added</li>
+                            {% endfor %}
+                        </ul>
+                        
+                    </div>
+                    <div class="vpd-section">
+    <h2>Location</h2>
+
+    <iframe
+        width="100%"
+        height="350"
+        style="border:0;border-radius:12px;"
+        loading="lazy"
+        src="https://maps.google.com/maps?q={{ property.location }}&output=embed">
+    </iframe>
+</div>
+
+                </div>
+
+                
+
+                <!-- SIDEBAR CARDS -->
+                <aside class="vpd-aside">
+
+                    <div class="vpd-card vpd-price-card">
+                        <h3>Monthly Rent</h3>
+                        <span class="amt">₹{{ property.price }}</span>
+                        <span class="per">/ month</span>
+
+                        <div class="vpd-field">
+                            <label>Available From</label>
+                            <input
+                                type="date"
+                                class="input"
+                                value="{{ property.available_from|date:'Y-m-d' }}"
+                                readonly>
+                        </div>
+                    </div>
+
+                    <div class="vpd-card">
+                        <h3>Listing Contact</h3>
+                        <div class="vpd-contact-row">
+                            <i class="fa-solid fa-user"></i>
+                            <div>
+                                <div class="k">Name</div>
+                                <div class="v">{{ property.contact_name }}</div>
+                            </div>
+                        </div>
+                        <div class="vpd-contact-row">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <div class="k">Phone</div>
+                                <div class="v">{{ property.contact_phone }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<div class="vpd-lightbox" id="vpdLightbox" onclick="vpdCloseLightbox()">
+    <img id="vpdLightboxImg" src="">
+</div>
+
+<script>
+    function vpdOpenLightbox(src){
+        document.getElementById('vpdLightboxImg').src = src;
+        document.getElementById('vpdLightbox').classList.add('is-open');
+    }
+    function vpdCloseLightbox(){
+        document.getElementById('vpdLightbox').classList.remove('is-open');
+    }
+
+
+    document.querySelector(".mobile-menu-btn").addEventListener("click", function(){
+    document.querySelector(".sidebar").classList.toggle("active");
+});
+</script>
+
+</body>
+</html>

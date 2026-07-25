@@ -1,0 +1,246 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Tenant Profile — {{ tenant.userprofile.full_name|default:tenant.username }}{% endblock %}
+
+{% block content %}
+<div class="user-detail-container" style="padding: 24px; max-width: 1400px; margin: 0 auto;">
+    
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <div class="page-header-left">
+            <a href="{% url 'manage_users' %}" class="btn btn-ghost btn-sm" style="margin-bottom: 8px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text-muted)">
+                ← Back to Tenant Registry
+            </a>
+            <h1 style="margin: 0; font-size: 1.75rem; font-weight: 700;">Tenant Workspace</h1>
+        </div>
+
+        <!-- <div style="margin-bottom:10px; text-align:right;">
+
+    {% if risk_level == "High Risk" %}
+        <span class="badge badge-red">
+            High Risk
+        </span>
+
+    {% elif risk_level == "Medium Risk" %}
+        <span class="badge badge-amber">
+            Medium Risk
+        </span>
+
+    {% else %}
+        <span class="badge badge-green">
+            Low Risk
+        </span>
+    {% endif %}
+
+</div> -->
+
+
+
+
+        <div class="page-header-right" style="display:flex; align-items:center; gap:12px;">
+
+    {% if risk_level == "High Risk" %}
+        <span class="badge badge-red">High Risk</span>
+    {% elif risk_level == "Medium Risk" %}
+        <span class="badge badge-amber">Medium Risk</span>
+    {% else %}
+        <span class="badge badge-green">Low Risk</span>
+    {% endif %}
+
+    <a href="{% url 'toggle_user_status' tenant.id %}"
+       class="btn {% if tenant.is_active %}btn-danger{% else %}btn-success{% endif %}">
+        {% if tenant.is_active %}
+            🚫 Suspend Account
+        {% else %}
+            ✅ Activate Account
+        {% endif %}
+    </a>
+
+</div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 350px 1fr; gap: 24px; align-items: start;">
+        
+        <div class="card" style="padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--bg-surface); border-radius: var(--radius);">
+            <div class="user-avatar" style="width: 80px; height: 80px; font-size: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent-dim); color: var(--accent); font-weight: bold; margin-bottom: 16px;">
+                {{ tenant.userprofile.full_name|first|upper|default:"U" }}
+            </div>
+            
+            <h2 style="margin: 0 0 4px 0; font-size: 1.25rem; font-weight: 600; color: var(--text-primary);">
+                {{ tenant.userprofile.full_name|default:"Unassigned Identity Name" }}
+            </h2>
+            <p style="margin: 0 0 16px 0; font-size: 0.88rem; color: var(--text-muted);">{{ tenant.email }}</p>
+            
+            <div style="margin-bottom: 24px;">
+                {% if tenant.is_active %}
+                    <span class="badge badge-green" style="padding: 6px 12px; font-size: 0.78rem; font-weight: 600;">Active Tenant</span>
+                {% else %}
+                    <span class="badge badge-red" style="padding: 6px 12px; font-size: 0.78rem; font-weight: 600;">Account Blocked</span>
+                {% endif %}
+            </div>
+
+            <hr style="width: 100%; border: 0; border-top: 1px solid var(--border); margin: 0 0 20px 0;">
+
+            <div style="width: 100%; text-align: left; display: flex; flex-direction: column; gap: 16px;">
+                <div>
+                    <label style="display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;">Phone Connection</label>
+                    <div style="font-size: 0.92rem; font-weight: 500; color: var(--text-primary);">
+                        {{ tenant.userprofile.phone|default:"No Recorded Number Phone" }}
+                    </div>
+                </div>
+                
+                <div>
+                    <label style="display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;">Geographic Location Base</label>
+                    <div style="font-size: 0.92rem; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
+                        📍 {{ tenant.userprofile.location|default:"Not Declared Specified" }}
+                    </div>
+                </div>
+
+                <div>
+                    <label style="display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px;">Platform Registry Date</label>
+                    <div style="font-size: 0.92rem; font-weight: 500; color: var(--text-primary);">
+                        {{ tenant.date_joined|date:"F d, Y" }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+            
+            <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                <div class="stat-card blue" style="display: flex; align-items: center; gap: 16px; padding: 20px;">
+                    <div class="stat-icon" style="font-size: 2rem;">🛏️</div>
+                    <div>
+                        <div class="stat-value" style="font-size: 1.5rem; font-weight: 700;">{{ booking_count }}</div>
+                        <div class="stat-label" style="color: var(--text-muted); font-size: 0.88rem;">Total Active & Past Rentals</div>
+                    </div>
+                </div>
+
+                <div class="stat-card amber" style="display: flex; align-items: center; gap: 16px; padding: 20px;">
+                    <div class="stat-icon" style="font-size: 2rem;">⭐</div>
+                    <div>
+                        <div class="stat-value" style="font-size: 1.5rem; font-weight: 700;">{{ review_count }}</div>
+                        <div class="stat-label" style="color: var(--text-muted); font-size: 0.88rem;">Authored Review Submissions</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" style="padding: 16px 20px; border-bottom: 1px solid var(--border);">
+                    <h3 style="margin: 0; font-size: 1.1rem; font-weight: 600;">Rental Booking Placement History</h3>
+                </div>
+
+                <div class="table-wrap">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="text-align: left; background: var(--bg-elevated);">
+                                <th style="padding: 12px 20px;">Target Real Estate Property</th>
+                                <th style="padding: 12px 20px;">Operational Status</th>
+                                <th style="padding: 12px 20px;">Check-In Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 14px 20px; font-weight: 500; color: var(--text-primary);">
+                                    {{ booking.property.title }}
+                                </td>
+                                <td style="padding: 14px 20px;">
+                                    {% if booking.status|lower == 'confirmed' or booking.status|lower == 'approved' %}
+                                        <span class="badge badge-green">{{ booking.status|upper }}</span>
+                                    {% elif booking.status|lower == 'pending' %}
+                                        <span class="badge badge-amber">{{ booking.status|upper }}</span>
+                                    {% else %}
+                                        <span class="badge badge-gray">{{ booking.status|upper }}</span>
+                                    {% endif %}
+                                </td>
+                                <td style="padding: 14px 20px; color: var(--text-muted);">
+                                    {{ booking.move_in_date|date:"M d, Y"|default:"Not Available" }}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                    No historical reservations matching this tenant found.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card" style="padding:20px; margin-top:20px;">
+                <h3 style="margin-bottom:15px;">
+                    🚨 Tenant Risk Flags
+                </h3>
+                <p style="color:var(--text-muted); margin-bottom:15px;">
+                    Risk Score: {{ risk_score }}
+                </p>
+
+                {% if flags %}
+                    <ul style="margin:0; padding-left:20px;">
+                        {% for flag in flags %}
+                            <li style="margin-bottom:8px; color:#dc3545;">
+                                {{ flag }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div style="
+                        background:#d1fae5;
+                        color:#065f46;
+                        padding:12px;
+                        border-radius:8px;
+                    ">
+                        ✅ No risk indicators detected.
+                    </div>
+                {% endif %}
+            </div>
+
+
+
+            <div class="card">
+                <div class="card-header" style="padding: 16px 20px; border-bottom: 1px solid var(--border);">
+                    <h3 style="margin: 0; font-size: 1.1rem; font-weight: 600;">Authored Property Feedback Scores</h3>
+                </div>
+
+                <div class="table-wrap">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="text-align: left; background: var(--bg-elevated);">
+                                <th style="padding: 12px 20px; width: 30%;">Real Estate Unit</th>
+                                <th style="padding: 12px 20px; width: 20%;">Assigned Score</th>
+                                <th style="padding: 12px 20px; width: 50%;">Comment Context Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for review in reviews %}
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 14px 20px; font-weight: 500; color: var(--text-primary);">
+                                    {{ review.property.title }}
+                                </td>
+                                <td style="padding: 14px 20px;">
+                                    <span style="color: var(--amber); font-weight: 700;">★ {{ review.rating }}</span>
+                                    <span style="color: var(--text-muted); font-size: 0.8rem;"> / 5</span>
+                                </td>
+                                <td style="padding: 14px 20px; color: var(--text-muted); font-size: 0.88rem; line-height: 1.4;">
+                                    {{ review.comment|default:"— Pure Numeric Score Input Provided —" }}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                                    This user has not drafted evaluation critiques for system properties yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

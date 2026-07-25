@@ -1,0 +1,816 @@
+{% extends 'baselayout.html' %}
+
+
+{% load static %}
+
+{% block title %}RentEasy - Property Detail{% endblock %}
+
+
+
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+            {{ message }}
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+            </button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<!-- MAIN -->
+
+<div class="container py-5">
+
+  <div class="row g-4">
+    
+
+    <!-- LEFT -->
+
+    <div class="col-lg-8">
+        
+
+      <!-- MAIN IMAGE -->
+      {% if property.image %}
+        <img
+            id="mainImage"
+            class="gallery-main"
+            src="{{ property.image.url }}"
+            alt="Property Image">
+        {% else %}
+        <p>No image found</p>
+        {% endif %}
+
+      <!-- THUMBNAILS -->
+
+            <div class="gallery-thumbs">
+
+            {% if property.image %}
+            <img
+                src="{{ property.image.url }}"
+                class="gallery-thumb active">
+            {% endif %}
+
+            {% for image in property.images.all %}
+            <img
+                src="{{ image.image.url }}"
+                class="gallery-thumb">
+            {% endfor %}
+
+          </div>
+
+      <!-- DETAILS -->
+
+      <div class="mt-4">
+
+        <span class="badge-pill"
+        id="property-type">{{ property.property_type }}</span>
+
+        <span class="badge-pill orange ms-2">
+          Available
+        </span>
+
+        <h1 class="prop-title mt-3"
+        id="property-title ">{{ property.title }}</h1>
+        
+
+        <p class="prop-loc">
+
+          <i class="fa fa-location-dot"></i>
+
+          <span id="property-location">{{ property.location }}</span>
+
+        </p>
+        
+
+        <div class="star-row">
+
+          <span class="stars">
+            ⭐ {{ property.rating }}/5
+          </span>
+
+          <span class="fw-bold"
+          id="property-rating"></span>
+
+          <span class="rating-count"
+          id="property-review-count"></span>
+
+        </div>
+
+        <div class="d-flex gap-3 flex-wrap mt-3">
+
+          <span class="chip"
+          id="property-bhk">{{ property.bhk }} BHK</span>
+
+          <span class="chip"
+          id="property-bath">{{ property.bath }} BATH</span>
+
+          <span class="chip"
+          id="property-area">{{ property.area }}</span>
+          
+
+        </div>
+
+        <div class="prop-price mt-3">
+
+          ₹<span id="property-price">{{ property.price }}</span>
+
+          <small>/month</small>
+
+        </div>
+
+      </div>
+
+      <!-- TABS -->
+
+      <div class="detail-tab mt-5">
+
+        <button class="tab-btn active"
+        data-tab="overview">
+
+          Overview
+
+        </button>
+
+        <button class="tab-btn"
+        data-tab="amenities">
+
+          Amenities
+
+        </button>
+
+        <button class="tab-btn"
+        data-tab="reviews">
+
+          Reviews
+
+        </button>
+
+      </div>
+
+      <!-- OVERVIEW -->
+
+      <div class="tab-content active"
+      id="overview">
+
+        <div class="highlight-box">
+
+          <h5 class="fw-bold mb-3">
+            Property Description
+          </h5>
+
+          <p class="desc-text"
+          id="property-description">{{ property.description }}</p>
+
+        </div>
+
+              <!-- property specifications -->
+
+
+      <div class="highlight-box mt-4">
+    <h5 class="fw-bold mb-3">Property Specifications</h5>
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <p><strong>BHK:</strong> {{ property.bhk }}</p>
+            <p><strong>Bathrooms:</strong> {{ property.bath }}</p>
+            <p><strong>Area:</strong> {{ property.area }} sq.ft</p>
+        </div>
+
+        <div class="col-md-6">
+            <p><strong>Property Type:</strong> {{ property.property_type }}</p>
+            <p><strong>District:</strong> {{ property.district }}</p>
+            <p><strong>Address:</strong> {{ property.address }}</p>
+        </div>
+
+    </div>
+      </div>
+
+
+      <!-- Available features -->
+
+      <div class="highlight-box mt-4">
+    <h5 class="fw-bold mb-3">Features</h5>
+
+    <div class="row">
+
+        {% if property.furnished %}
+        <div class="col-md-4">✔ Furnished</div>
+        {% endif %}
+
+        {% if property.parking %}
+        <div class="col-md-4">✔ Parking</div>
+        {% endif %}
+
+        {% if property.wifi %}
+        <div class="col-md-4">✔ WiFi</div>
+        {% endif %}
+
+        {% if property.balcony %}
+        <div class="col-md-4">✔ Balcony</div>
+        {% endif %}
+
+        {% if property.ac %}
+        <div class="col-md-4">✔ Air Conditioning</div>
+        {% endif %}
+
+        {% if property.lift %}
+        <div class="col-md-4">✔ Lift</div>
+        {% endif %}
+
+        {% if property.pet_friendly %}
+        <div class="col-md-4">✔ Pet Friendly</div>
+        {% endif %}
+
+        {% if property.power_backup %}
+        <div class="col-md-4">✔ Power Backup</div>
+        {% endif %}
+
+    </div>
+</div>
+
+
+<div class="highlight-box mt-4">
+    <h5 class="fw-bold mb-3">Owner Details</h5>
+
+    <p>
+        <strong>Name:</strong>
+        {{ property.contact_name }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ property.contact_phone }}
+    </p>
+</div>
+
+      </div>
+
+
+
+      <!-- AMENITIES -->
+
+      <div class="tab-content"
+      id="amenities">
+
+        <h5 class="fw-bold mb-3">
+          Amenities
+        </h5>
+
+        <div class="amenity-grid">
+
+            {% for amenity in property.amenities.all %}
+
+            <div class="amenity-card">
+
+                <div class="label">
+                    {{ amenity.name }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+      </div>
+
+      <!-- REVIEWS -->
+
+      <div class="tab-content"
+      id="reviews">
+
+        <h5 class="fw-bold mb-3">
+          Reviews
+        </h5>
+
+
+        <div id="reviews-container">
+            {% for review in property.reviews.all %}
+
+
+                <div class="review-card">
+
+                    <div class="review-name">
+                        {{ review.user.username }}
+                    </div>
+
+                    <div>
+                        ⭐ {{ review.rating }}/5
+                    </div>
+
+                    <div>
+                        {{ review.comment }}
+                    </div>
+
+                    <div class="mt-2">
+
+        {% for image in review.images.all %}
+
+        <img
+            src="{{ image.image.url }}"
+            width="120"
+            class="rounded me-2">
+
+        {% endfor %}
+
+    </div>
+
+    {% if review.owner_reply %}
+
+<div class="alert alert-info mt-2">
+
+    <strong>Owner Reply:</strong>
+
+    {{ review.owner_reply }}
+
+</div>
+
+{% endif %}
+
+                </div>
+
+                {% empty %}
+
+                <p>No reviews yet.</p>
+
+             {% endfor %}
+
+             <p>{{ review.comment }}</p>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="col-lg-4">
+
+      <div class="booking-card">
+
+        <h5>
+          Quick Booking
+        </h5>
+
+        <div class="bc-price">
+
+          ₹<span id="side-price">{{ property.price }}</span>
+
+          <small>/month</small>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="quick-info-box">
+
+          <div class="info-row">
+
+            <span>
+              🏠 Property Type
+            </span>
+
+            <strong id="side-type">{{ property.property_type }}</strong>
+
+          </div>
+
+          <div class="info-row">
+
+            <span>
+              📍 Location
+            </span>
+
+            <strong id="side-location">{{ property.location }}</strong>
+
+          </div>
+          <div class="info-row">
+
+            <span>
+              💰 Deposit 
+            </span>
+
+            <strong id="side-location">{{ property.security_deposit }}</strong>
+
+          </div>
+
+          <div class="info-row">
+
+            <span>
+              🛏 Configuration
+            </span>
+
+            <strong id="side-bhk">{{ property.bhk }}</strong>
+
+          </div>
+
+          <div class="info-row">
+
+            <span>
+              📅 Available From
+            </span>
+
+            <strong>
+              {{ property.available_from|date:"d M Y" }}
+            </strong>
+
+          </div>
+
+        </div>
+
+                {% if request.user.is_authenticated %}
+
+        {% if already_booked %}
+
+<button
+    type="button"
+    class="btn-book-now"
+    disabled>
+
+    Already Booked
+
+</button>
+
+{% else %}
+
+<button
+    type="button"
+    class="btn-book-now"
+    data-bs-toggle="modal"
+    data-bs-target="#bookingModal">
+
+    Proceed to Booking
+
+</button>
+
+{% endif %}
+
+        {% else %}
+
+        <a
+            href="{% url 'login' %}?next={{ request.path }}"
+            class="btn-book-now text-decoration-none d-block text-center">
+
+            Proceed to Booking
+
+        </a>
+
+        {% endif %}
+
+        <a href="{% url 'add_to_wishlist' property.id %}"
+                class="btn-wishlist text-decoration-none">
+                  Save to Wishlist
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+   <div class="card shadow-sm border-0 mt-4">
+
+                <div class="card-body">
+
+                    <h4 class="fw-bold mb-3">
+                        Location
+                    </h4>
+
+                    <iframe
+                        width="100%"
+                        height="350"
+                        style="border:0;border-radius:12px;"
+                        loading="lazy"
+                        src="https://maps.google.com/maps?q={{ property.address }}, {{ property.location }}, {{ property.district }}&output=embed">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+</div>
+
+
+
+
+
+
+<!-- BOOKING MODAL -->
+
+<!-- BOOKING MODAL -->
+
+<div class="modal fade" id="bookingModal" tabindex="-1">
+
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+
+    <div class="modal-content booking-modal">
+
+      <!-- HEADER -->
+      <div class="modal-header border-0">
+
+        <h4 class="fw-bold">
+          Complete Your Booking
+        </h4>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal">
+        </button>
+
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body p-4">
+
+        <form id="bookingForm" method="post" action="{% url 'create_booking' property.id %}">
+          {% csrf_token %}
+
+          <!-- NAME + PHONE -->
+          <div class="row">
+
+            <div class="mb-3">
+    <label>Tenant Name</label>
+    <input
+        type="text"
+        class="form-control"
+        value="{{ request.user.userprofile.full_name|default:'' }}"
+        readonly>
+</div>
+
+<div class="mb-3">
+    <label>Phone</label>
+    <input
+        type="text"
+        class="form-control"
+        value="{{ request.user.userprofile.phone|default:'' }}"
+        readonly>
+</div>
+<div class="mb-3">
+    <label>Phone</label>
+    <input
+    type="email"
+    class="form-control"
+    value="{{ request.user.email }}"
+    readonly>
+</div>
+
+          </div>
+
+          <!-- DATE + DURATION -->
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">
+                Move-in Date
+              </label>
+
+              <input
+                type="date"
+                name="move_in_date"
+                class="form-control"
+                required>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">
+                Duration
+              </label>
+
+              <select class="form-select" required name="duration">
+
+                <option value="">
+                  Select Duration
+                </option>
+
+                <option value="3 Months">3 Months</option>
+                <option value="6 Months">6 Months</option>
+                <option value="1 Year">1 Year</option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <!-- PAYMENT -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Payment Method
+            </label>
+
+            <select class="form-select" required name="payment_method">
+
+              <option value="UPI">UPI</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Net Banking">Net Banking</option>
+
+            </select>
+
+          </div>
+
+
+          <!-- <div class="mb-3">
+ 
+            <label class="form-label">
+              Payment Method
+            </label>
+ 
+            <input type="hidden" name="payment_method" id="payment_method" required>
+ 
+            <div class="pm-grid">
+ 
+              <div class="pm-option" data-value="UPI">
+                <div class="pm-logo pm-logo-upi">
+                  <svg viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg">
+                    <text x="2" y="17" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#ffffff">UPI</text>
+                  </svg>
+                </div>
+                <span class="pm-name">UPI</span>
+              </div>
+ 
+              <div class="pm-option" data-value="Credit Card">
+                <div class="pm-logo pm-logo-visa">
+                  <svg viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg">
+                    <text x="3" y="17" font-family="Georgia, serif" font-style="italic" font-weight="800" font-size="13" fill="#ffffff">VISA</text>
+                  </svg>
+                </div>
+                <span class="pm-name">Credit Card</span>
+              </div>
+ 
+              <div class="pm-option" data-value="Debit Card">
+                <div class="pm-logo pm-logo-mc">
+                  <svg viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="19" cy="12" r="9" fill="#EB001B"/>
+                    <circle cx="29" cy="12" r="9" fill="#F79E1B" opacity="0.9"/>
+                  </svg>
+                </div>
+                <span class="pm-name">Debit Card</span>
+              </div>
+ 
+              <div class="pm-option" data-value="Net Banking">
+                <div class="pm-logo pm-logo-bank">
+                  <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <span class="pm-name">Net Banking</span>
+              </div>
+ 
+            </div>
+ 
+          </div> -->
+
+
+
+
+
+
+
+
+
+          <!-- BOOKING SUMMARY -->
+          <div class="booking-summary p-4 rounded-4 mt-4">
+
+            <h5 class="fw-bold mb-3">
+              Booking Summary
+            </h5>
+
+            <div class="d-flex justify-content-between mb-2">
+
+              <span>
+                Monthly Rent
+              </span>
+
+              <span id="summary-rent">
+                {{ property.price }}
+              </span>
+
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+
+                          <div class="info-row">
+                <span>💰 Security Deposit</span>
+                <strong>₹{{ property.security_deposit }}</strong>
+            </div>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between fw-bold fs-5">
+
+              <span>
+                Total Amount
+              </span>
+
+              <span id="summary-total">
+                ₹28,500
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- SUBMIT -->
+          <button
+            type="submit"
+            class="btn btn-success w-100 mt-4 py-3 fw-bold rounded-3">
+
+            Confirm Booking
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- SUCCESS MODAL -->
+
+<div class="modal fade"
+id="successModal"
+tabindex="-1">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content success-modal">
+
+      <div class="modal-body text-center p-5">
+
+        <div class="success-check mb-4">
+          ✓
+        </div>
+
+        <h3 class="fw-bold mb-3">
+          Booking Successful!
+        </h3>
+
+        <p class="text-muted mb-4">
+
+          Your booking request has been submitted successfully.
+
+        </p>
+
+        <button type="button"
+        class="btn btn-success px-4 py-2"
+        data-bs-dismiss="modal">
+
+          Done
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS -->
+
+<script src="{% static 'scripts/script.js' %}"></script>
+
+{% if show_success_modal %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    var successModal = new bootstrap.Modal(
+        document.getElementById('successModal')
+    );
+
+    successModal.show();
+
+    setTimeout(function() {
+        window.location.href = "{% url 'tenant_dashboard' %}";
+    }, 3000);
+
+});
+</script>
+
+
+{% endif %}
+
+{% endblock %}

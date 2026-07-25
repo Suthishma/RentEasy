@@ -1,0 +1,199 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Booking #BK{{ booking.id }} Details — RentEasy Admin{% endblock %}
+
+<!-- Link the companion CSS sheet asset layout to the admin template context -->
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'style/booking_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="booking-detail-container">
+    
+    <!-- NAVIGATION HEADER SECTION -->
+    <div class="detail-header-bar">
+        <div>
+            <a href="{% url 'manage_bookings' %}" class="back-link">
+                ← Back to Bookings Directory
+            </a>
+            <h1 class="page-title">
+                Booking Registry #BK{{ booking.id }}
+            </h1>
+            <p class="record-timestamp">Logged on platform records: {{ booking.booked_at|date:"M d, Y — h:i A" }}</p>
+        </div>
+
+        <div>
+            {% if booking.status == "approved" %}
+                <span class="badge badge-green detail-badge-pill">✓ Platform Approved</span>
+            {% elif booking.status == "pending" %}
+                <span class="badge badge-amber detail-badge-pill">⏳ Awaiting Decision</span>
+            {% elif booking.status == "rejected" %}
+            <span class="badge badge-red detail-badge-pill">
+                ✗ Rejected
+            </span>
+
+            {% elif booking.status == "cancelled" %}
+                <span class="badge badge-red detail-badge-pill">
+                    ✗ Cancelled
+                </span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM BANNERS -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message-banner {% if message.tags == 'success' %}msg-success{% elif message.tags == 'warning' %}msg-warning{% else %}msg-error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    
+    
+
+    <!-- RESPONSIVE SEPARATION LAYOUT GRID -->
+    <div class="detail-grid-layout">
+        
+        <!-- MAIN CONTENT COLUMN -->
+        <div class="main-flow-column">
+            
+            <!-- CORE RECORD BOOKING DATA -->
+            <div class="detail-card">
+                <h3 class="detail-card-title">📋 Core Booking Specifics</h3>
+                <div class="grid-specs-two-col">
+                    <div>
+                        <label class="spec-label">Move In Operational Date</label>
+                        <p class="spec-value">{{ booking.move_in_date|date:"F j, Y" }}</p>
+                    </div>
+                    <div>
+                        <label class="spec-label">Lease Framework Duration</label>
+                        <p class="spec-value">{{ booking.duration|default:"Not Declared" }}</p>
+                    </div>
+                    <div>
+                        <label class="spec-label">Payment Selection Pipeline</label>
+                        <p class="spec-value">{{ booking.payment_method|default:"Not Defined" }}</p>
+                    </div>
+                    <div>
+                        <label class="spec-label">System Valuation Rent</label>
+                        <p class="spec-price">₹{{ booking.property.price }} <span class="price-unit">/ month</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROPERTY ASSIGNMENT COMPONENT -->
+            <div class="detail-card">
+                <h3 class="detail-card-title">🏢 Selected Property Parameters</h3>
+                <div class="property-flex-layout">
+                    {% if booking.property.image %}
+                        <img src="{{ booking.property.image.url }}" alt="Property cover" class="property-thumbnail">
+                    {% endif %}
+                    <div class="property-info-body">
+                        <h4 class="property-title">{{ booking.property.title }}</h4>
+                        <p class="property-address">📍 {{ booking.property.address }}, {{ booking.property.district }}, {{ booking.property.location }}</p>
+                        
+                        <div class="property-meta-tags">
+                            <span><strong>Layout:</strong> {{ booking.property.bhk }} BHK</span>
+                            <span><strong>Classification:</strong> {{ booking.property.property_type }}</span>
+                            <span><strong>Context:</strong> {{ booking.property.status|title }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STRUCTURAL ADJACENT SIDEBAR WRAPPER -->
+        <div class="sidebar-column">
+            
+            <!-- ADMIN SUPERUSER OVERRIDE OVERLAY CONTROL -->
+            <div class="admin-card-panel">
+                <h3 class="admin-panel-title">🛡️ Admin Control Panel</h3>
+                <p class="admin-panel-desc">Review suspicious bookings and take action when platform rules are violated.</p>
+                
+                <form method="POST" class="admin-action-form">
+                    {% csrf_token %}
+                    <!-- {% if booking.status == "pending" or booking.status == "cancelled" %}
+                        <button type="submit" name="admin_action" value="approve" class="admin-btn btn-approve">
+                            Authorize & Approve Booking
+                        </button>
+                    {% endif %} -->
+                    
+                    {% if booking.status == "pending" %}
+                        <button type="submit" name="admin_action" value="reject" class="admin-btn btn-reject">
+                            Reject Proposal Application
+                        </button>
+                    {% endif %}
+
+                    {% if booking.status == "approved" %}
+                        <button type="submit" name="admin_action" value="cancel" class="admin-btn btn-void">
+                            Void & Cancel Active Booking
+                        </button>
+                    {% endif %}
+                </form>
+            </div>
+
+            <!-- REGISTRATION PROFILES: TENANT -->
+            <div class="sidebar-profile-card">
+                <h3 class="sidebar-card-title">👤 Tenant Registration Profile</h3>
+                <div class="profile-data-list">
+                    <div>
+                        <small class="profile-field-label">Full Legal Name</small>
+                        <strong class="profile-field-value-strong">{{ booking.tenant.userprofile.full_name|default:"Not Declared" }}</strong>
+                    </div>
+                    <div>
+                        <small class="profile-field-label">System Identifier Alias</small>
+                        <span class="profile-field-value">@{{ booking.tenant.username }}</span>
+                    </div>
+                    <div>
+                        <small class="profile-field-label">Primary Digital Address</small>
+                        <span class="profile-field-value">{{ booking.tenant.email }}</span>
+                    </div>
+                    <div>
+                        <small class="profile-field-label">Contact Endpoint Line</small>
+                        <span class="profile-field-value">{{ booking.tenant.userprofile.phone|default:"No Contact Registered" }}</span>
+                    </div>
+                    <div>
+                        <small class="profile-field-label">Origin Location Context</small>
+                        <span class="profile-field-value">{{ booking.tenant.userprofile.location|default:"Not Set" }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {% if flags %}
+<div class="sidebar-profile-card">
+    <h3 class="sidebar-card-title">⚠ Fraud Indicators</h3>
+
+    {% for flag in flags %}
+        <div style="padding:10px;margin-bottom:8px;background:#fff3cd;border-radius:6px;">
+            {{ flag }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+            <!-- REGISTRATION PROFILES: OWNER / HOST -->
+            <div class="sidebar-profile-card">
+                <h3 class="sidebar-card-title">🔑 Listing Host Owner Details</h3>
+                <div class="profile-data-list">
+                    <div>
+                        <small class="profile-field-label">Host Full Name</small>
+                        <strong class="profile-field-value-strong">{{ booking.property.owner.userprofile.full_name|default:"Not Declared" }}</strong>
+                    </div>
+                    <div>
+                        <small class="profile-field-label">Digital Email Workspace</small>
+                        <span class="profile-field-value">{{ booking.property.owner.email }}</span>
+                    </div>
+                    <div>
+                        <small class="profile-field-label">Direct Mobile Line</small>
+                        <span class="profile-field-value">{{ booking.property.owner.userprofile.phone|default:"No Contact Registered" }}</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,304 @@
+.booking-history-page{
+    padding:30px;
+    background:#f6f7fb;
+    min-height:100vh;
+}
+
+
+.history-header{
+    margin-bottom:30px;
+}
+
+.history-header h2{
+    font-size:32px;
+    font-weight:700;
+    color:#222;
+}
+
+.history-header p{
+    color:#777;
+    margin-top:6px;
+}
+
+
+.history-card{
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:20px;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+
+
+
+.history-card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+
+.history-card-header h3{
+    margin:0;
+    font-size:22px;
+    font-weight:700;
+}
+
+.history-card-header p{
+    color:#777;
+    margin-top:8px;
+}
+
+
+.status-badge{
+    padding:8px 16px;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:600;
+}
+
+
+
+.badge-completed{
+    background:#d4edda;
+    color:#198754;
+}
+
+.badge-cancelled{
+    background:#fde2e2;
+    color:#dc3545;
+}
+
+.badge-rejected{
+    background:#ffe8cc;
+    color:#fd7e14;
+}
+
+
+
+.history-details{
+    display:flex;
+    gap:50px;
+    margin:20px 0;
+}
+
+.history-details p{
+    margin:0;
+    color:#555;
+}
+
+
+
+.history-reason{
+    background:#fff5f5;
+    border-left:5px solid #dc3545;
+    padding:15px;
+    border-radius:8px;
+    margin-top:20px;
+}
+
+.history-reason strong{
+    color:#dc3545;
+}
+
+.history-reason p{
+    margin-top:8px;
+}
+
+
+
+.move-out-date{
+    margin-top:18px;
+    color:#555;
+}
+
+
+.empty-history{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.empty-history i{
+    font-size:60px;
+    color:#ccc;
+}
+
+.empty-history h3{
+    margin-top:20px;
+}
+
+.empty-history p{
+    color:#777;
+}
+
+
+/* ===========================
+   PROPERTY DETAILS MODAL
+=========================== */
+
+.property-modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.property-modal-container{
+    width:900px;
+    max-width:95%;
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    animation:modalPop .25s ease;
+}
+
+.property-modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 25px;
+    border-bottom:1px solid #ececec;
+}
+
+.property-close-btn{
+    background:none;
+    border:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.property-details-body{
+    padding:25px;
+}
+
+.property-details-image{
+    width:100%;
+    height:320px;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+.property-details-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.property-details-title{
+    font-size:28px;
+    font-weight:700;
+}
+
+.property-details-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.spec-card{
+    background:#f8f8f8;
+    border-radius:10px;
+    padding:15px;
+}
+
+.spec-card span{
+    display:block;
+    color:#777;
+    font-size:13px;
+}
+
+.spec-card strong{
+    display:block;
+    margin-top:6px;
+}
+
+.property-details-actions{
+    margin-top:25px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+/* ===========================
+   CANCEL BOOKING MODAL
+=========================== */
+
+.cancel-modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.cancel-modal-container{
+    width:500px;
+    max-width:92%;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    animation:modalPop .25s ease;
+}
+
+.cancel-modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 22px;
+    border-bottom:1px solid #ececec;
+}
+
+.cancel-close-btn{
+    background:none;
+    border:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.cancel-booking-body{
+    padding:22px;
+}
+
+.cancel-booking-label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.cancel-booking-textarea{
+    width:100%;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:12px;
+    resize:none;
+    min-height:140px;
+}
+
+.cancel-booking-footer{
+    padding:18px 22px;
+    border-top:1px solid #ececec;
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+}
+
+@keyframes modalPop{
+
+    from{
+        transform:scale(.9);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}

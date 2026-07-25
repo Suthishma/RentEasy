@@ -1,0 +1,188 @@
+
+  /* Premium Control Directory Theme Overrides */
+  .admin-manage-properties .control-panel-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    margin-top: 1.5rem;
+    overflow: hidden;
+  }
+
+  /* Structural Metric Summary System */
+ .admin-manage-properties  .stats-five-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+.admin-manage-properties   .stat-mini-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+.admin-manage-properties   .stat-mini-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+ .admin-manage-properties  .blue .stat-mini-icon { background: #eff6ff; color: #3b82f6; }
+ .admin-manage-properties  .amber .stat-mini-icon { background: #fffbeb; color: #f59e0b; }
+.admin-manage-properties   .green .stat-mini-icon { background: #ecfdf5; color: #10b981; }
+ .admin-manage-properties  .red .stat-mini-icon { background: #fef2f2; color: #ef4444; }
+ .admin-manage-properties  .purple .stat-mini-icon { background: #f5f3ff; color: #8b5cf6; }
+
+ .admin-manage-properties  .stat-mini-meta h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+ .admin-manage-properties  .stat-mini-meta p {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  /* Toolbar Filters Alignment Matrix */
+ .admin-manage-properties  .directory-toolbar {
+    padding: 1.25rem;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+ .admin-manage-properties  .search-input-wrapper {
+    position: relative;
+    flex: 1;
+    max-width: 320px;
+  }
+ .admin-manage-properties  .search-input-wrapper input {
+    width: 100%;
+    padding: 0.55rem 0.75rem 0.55rem 2.2rem;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+.admin-manage-properties   .search-input-wrapper input:focus { border-color: #3b82f6; }
+ .admin-manage-properties  .search-input-wrapper .icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+  }
+
+ .admin-manage-properties  .filter-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+ .admin-manage-properties  .tab-pills {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 2px;
+  }
+ .admin-manage-properties  .tab-pill {
+    border: none;
+    background: transparent;
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+ .admin-manage-properties  .tab-pill.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+ .admin-manage-properties  .filter-select {
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  /* Management Directory Framework Table */
+  .admin-manage-properties .table-wrapper { overflow-x: auto; }
+  .admin-manage-properties .directory-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+ .admin-manage-properties  .directory-table th {
+    background: #f8fafc;
+    padding: 0.85rem 1.25rem;
+    color: #64748b;
+    font-weight: 600;
+    border-bottom: 1px solid #e2e8f0;
+  }
+ .admin-manage-properties  .directory-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    vertical-align: middle;
+  }
+  .admin-manage-properties .directory-table tr:hover td { background: #f8fafc; }
+
+  /* Status Badge System Mapping */
+ .admin-manage-properties  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+ .admin-manage-properties  .status-badge.pending { background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; }
+ .admin-manage-properties  .status-badge.approved { background: #ecfdf5; color: #047857; border: 1px solid #d1fae5; }
+ .admin-manage-properties  .status-badge.rejected { background: #fef2f2; color: #b91c1c; border: 1px solid #fee2e2; }
+
+  /* Universal Action Controls */
+ .admin-manage-properties  .btn-action-view {
+    background: #f1f5f9;
+    color: #1e293b;
+    text-decoration: none;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+  }
+  .admin-manage-properties .btn-action-view:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+  }

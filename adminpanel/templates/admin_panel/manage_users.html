@@ -1,0 +1,251 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Manage Users — RentEasy Admin{% endblock %}
+{% block page_title %}Verification Sandbox{% endblock %}
+
+
+
+{% block content %}
+
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Manage Users</h1>
+        <p>View, search, block, and manage registered platform users</p>
+      </div>
+      <!-- <button class="btn btn-primary" onclick="showModal('exportModal')">⬇ Export Users</button> -->
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card blue">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value">{{ total_users }}</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value">{{ active_users }}</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">🚫</div>
+        <div class="stat-value">{{ blocked_users }}</div>
+        <div class="stat-label">Blocked Users</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-icon">🆕</div>
+        <div class="stat-value">{{ new_this_month }}</div>
+        <div class="stat-label">New This Month</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="filter-bar">
+          <div class="tab-pills">
+            <a href="?status=all"
+            class="tab-pill {% if request.GET.status == 'all' or not request.GET.status %}active{% endif %}">
+            All Users
+            </a>
+
+            <a href="?status=active"
+            class="tab-pill {% if request.GET.status == 'active' %}active{% endif %}">
+            Active
+            </a>
+
+            <a href="?status=blocked"
+            class="tab-pill {% if request.GET.status == 'blocked' %}active{% endif %}">
+            Blocked
+            </a>
+          </div>
+            <form method="GET">
+                <input type="hidden" name="status" value="{{ request.GET.status }}">
+                <select class="filter-select" name="sort" onchange="this.form.submit()">
+                    <option value="">Sort By</option>
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="az">A-Z</option>
+                </select>
+            </form>
+                <form method="GET">
+            <select class="filter-select"
+                    name="location"
+                    onchange="this.form.submit()">
+
+                <option value="">All Locations</option>
+
+                <option value="Kerala"
+                {% if request.GET.location == "Kerala" %}selected{% endif %}>
+                    Kerala
+                </option>
+
+                <option value="Maharashtra"
+                {% if request.GET.location == "Maharashtra" %}selected{% endif %}>
+                    Maharashtra
+                </option>
+
+                <option value="Goa"
+                {% if request.GET.location == "Goa" %}selected{% endif %}>
+                    Goa
+                </option>
+
+                <option value="Karnataka"
+                {% if request.GET.location == "Karnataka" %}selected{% endif %}>
+                    Karnataka
+                </option>
+
+                <option value="Tamil Nadu"
+                {% if request.GET.location == "Tamil Nadu" %}selected{% endif %}>
+                    Tamil Nadu
+                </option>
+
+            </select>
+        </form>
+        </div>
+        <div class="card-actions">
+          <span class="badge badge-gray" id="userCount">Showing {{ total_users }} users</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" style="cursor:pointer"></th>
+              <th>User</th>
+              <th>Location</th>
+              <th>Bookings</th>
+              <th>Reviews</th>
+              <th>Joined</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            {% for item in users %}
+
+            <tr>
+
+                <td>
+                    <input type="checkbox">
+                </td>
+
+                <td>
+                    <div class="user-cell">
+
+                        <div class="user-avatar">
+                            {{ item.user.userprofile.full_name|first|upper }}
+                        </div>
+
+                        <div>
+                            <div class="user-name">
+                                {{ item.user.userprofile.full_name }}
+                            </div>
+
+                            <div class="user-email">
+                                {{ item.user.email }}
+                            </div>
+                        </div>
+
+                    </div>
+                </td>
+
+                <td>
+                    {{ item.user.userprofile.location|default:"Not Set" }}
+                </td>
+
+                <td>
+                    {{ item.booking_count }}
+                </td>
+
+                <td>
+                    {{ item.review_count }}
+                </td>
+
+                <td>
+                    {{ item.user.date_joined|date:"M d, Y" }}
+                </td>
+
+                <td>
+
+                    {% if item.user.is_active %}
+                        <span class="badge badge-green">
+                            Active
+                        </span>
+                    {% else %}
+                        <span class="badge badge-red">
+                            Blocked
+                        </span>
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="{% url 'user_detail' item.user.id %}"
+                    class="btn btn-ghost btn-sm">
+                        View
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="8" style="text-align:center;">
+                    No users found
+                </td>
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+        </table>
+      </div>
+   
+    </div>
+
+
+
+<!-- User Detail Modal -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal" style="max-width:600px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="modal-title" id="modalUserName">User Details</div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('userModal')">✕</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg-elevated);border-radius:var(--radius);margin-bottom:20px">
+      <div class="user-avatar" id="modalAvatar" style="width:52px;height:52px;font-size:1.1rem;border-radius:50%"></div>
+      <div>
+        <div style="font-weight:600;color:var(--text-primary);font-size:1rem" id="modalFullName">—</div>
+        <div style="color:var(--text-muted);font-size:0.82rem" id="modalEmail">—</div>
+        <div style="margin-top:6px" id="modalStatus"></div>
+      </div>
+    </div>
+    <div class="grid-2" style="gap:12px;margin-bottom:20px">
+      <div style="background:var(--bg-elevated);border-radius:var(--radius);padding:14px">
+        <div style="color:var(--text-muted);font-size:0.72rem;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px">Total Bookings</div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800" id="modalBookings">—</div>
+      </div>
+      <div style="background:var(--bg-elevated);border-radius:var(--radius);padding:14px">
+        <div style="color:var(--text-muted);font-size:0.72rem;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px">Reviews Written</div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800" id="modalReviews">—</div>
+      </div>
+    </div>
+    <div style="background:var(--bg-elevated);border-radius:var(--radius);padding:14px;margin-bottom:20px">
+      <div style="color:var(--text-muted);font-size:0.78rem;margin-bottom:8px">Recent Booking History</div>
+      <div id="modalBookingList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-danger" id="modalBlockBtn">🚫 Block User</button>
+      <button class="btn btn-ghost" onclick="closeModal('userModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Manage Owners — RentEasy Admin{% endblock %}
+
+<!-- Link the companion CSS sheet asset layout to the admin template context -->
+<!-- {% block extra_css %}
+<link rel="stylesheet" href="{% static 'style/booking_detail.css' %}">
+{% endblock %} -->
+
+{% block content %}
+ <div class="page-header">
+      <div class="page-header-left">
+        <h1>Manage Owners</h1>
+        <p>View, suspend, and manage property owners on the platform</p>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+      <div class="stat-card green">
+        <div class="stat-icon">🏠</div>
+        <div class="stat-value" id="totalOwners">{{ total_owners }}</div>
+        <div class="stat-label">Total Owners</div>
+      </div>
+      <!-- <div class="stat-card amber">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-value" id="pendingOwners">{{ pending_owners }}</div>
+        <div class="stat-label">Pending Approval</div>
+      </div> -->
+      <div class="stat-card blue">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="verifiedOwners">{{ verified_owners }}</div>
+        <div class="stat-label">Verified Owners</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">🚫</div>
+        <div class="stat-value" id="suspendedOwners">{{ suspended_owners }}</div>
+        <div class="stat-label">Suspended</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">🏢</div>
+        <div class="stat-value" id="totalProperties">{{ total_properties }}</div>
+        <div class="stat-label">Total Properties</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="filter-bar">
+          <div class="tab-pills" id="ownerTabs">
+            <button class="tab-pill active" onclick="switchTab('all')">All Owners</button>
+            <button class="tab-pill" onclick="switchTab('verified')">Verified</button>
+            <button class="tab-pill" onclick="switchTab('suspended')">Suspended</button>
+          </div>
+          <select class="filter-select">
+            <option>All States</option>
+            <option>Kerala</option>
+            <option>Goa</option>
+            <option>Maharashtra</option>
+            <option>Rajasthan</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Owner</th>
+              <th>Properties</th>
+              <th>Total Bookings</th>
+              <th>Revenue</th>
+              <th>Joined</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+                <tbody>
+
+        {% for owner in owners %}
+
+        <tr>
+
+            <td>
+                <div class="user-cell">
+                    <div class="user-avatar">
+                        {{ owner.full_name|first|upper }}
+                    </div>
+
+                    <div>
+                        <div class="user-name">
+                            {{ owner.full_name }}
+                        </div>
+
+                        <div class="user-email">
+                            {{ owner.user.email }}
+                        </div>
+                    </div>
+                </div>
+            </td>
+
+            <td>
+                {{ owner.property_count }}
+            </td>
+
+            <td>
+                {{ owner.booking_count }}
+            </td>
+
+            <td>
+            
+                ₹{{ owner.revenue }}
+            </td>
+            <td>
+                {{ owner.user.date_joined|date:"M d, Y" }}
+            </td>
+
+            <td>
+                {% if owner.user.is_active %}
+                <span class="badge badge-green">
+                    Active
+                </span>
+            {% else %}
+                <span class="badge badge-red">
+                    Suspended
+                </span>
+            {% endif %}
+            </td>
+
+            <td>
+                <a href="{% url 'owner_detail' owner.id %}"
+                class="btn btn-ghost btn-sm">
+                    View
+                </a>
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="7">
+                No owners found
+            </td>
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+        </table>
+      </div>
+    </div>
+
+
+{% endblock %}

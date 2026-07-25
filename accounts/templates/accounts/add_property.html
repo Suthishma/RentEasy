@@ -1,0 +1,375 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Property — RentEasy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'style/owner_layout.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div>
+            <h2 class="logo">Rent<span>Easy</span></h2>
+            <ul class="menu">
+                <li >
+                    <a href="{% url 'owner_dashboard' %}">
+                            
+                        <i class="fa-solid fa-house"></i> Dashboard
+                        </a>
+                </li>
+                
+                <li class="active" >
+                    <a href="{% url 'add_property' %}" >
+                            <i class="fa-solid fa-plus"></i> Add Property
+                        </a>
+                </li>
+                <li>
+                    <a href="" >
+                            <i class="fa-solid fa-user"></i> Profile
+                        </a>
+                </li>
+            </ul>
+        </div>
+         <a class="logout-btn"
+        href="{% url 'logout' %}" style="text-decoration: none;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+    </a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="topbar">
+            <div class="topbar-left">
+                <a href="{% url 'owner_dashboard' %}" class="topbar-back">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <div>
+                    <p class="topbar-label">PROPERTY MANAGEMENT</p>
+                    <h3>Add New Property</h3>
+                </div>
+            </div>
+            <div class="topbar-step">Step 1 of 1</div>
+        </div>
+
+        <div class="form-wrapper">
+
+            <!-- FORM -->
+            <div class="form-main">
+
+                <form id="propertyForm" class="premium-form" method="post" enctype="multipart/form-data" action="{% url 'add_property' %}" >
+                    {% csrf_token %}
+
+                    <!-- 01 BASIC INFO -->
+                    <div class="form-section">
+                        <div class="section-label">
+                            <span class="section-num">01</span>
+                            Basic Information
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label><i class="fa-solid fa-building"></i> Property Name *</label>
+                                <input type="text" id="propertyName" name="propertyName" class="input" placeholder="e.g. Sea View Apartment" required>
+                            </div>
+                            <div class="field">
+                                <label><i class="fa-solid fa-location-dot"></i> Location *</label>
+                                <input type="text" name="propertyLocation" id="propertyLocation" class="input" placeholder="e.g. Kochi, Kerala" required>
+                            </div>
+                            <div class="field">
+                                <label>District *</label>
+                                <input type="text"
+                                    name="propertyDistrict"
+                                    class="input"
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label>Full Address *</label>
+                                    <textarea
+                                        name="propertyAddress"
+                                        class="textarea"
+                                        rows="3"
+                                        required></textarea>
+                        </div>
+
+
+                </div>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label><i class="fa-solid fa-indian-rupee-sign"></i> Price / Month *</label>
+                                <div class="input-prefix-wrap">
+                                    <span class="input-prefix">₹</span>
+                                    <input type="number" name="propertyPrice" id="propertyPrice" class="input has-prefix" placeholder="15000" required>
+                                </div>
+                            </div>
+                            <div class="field">
+        <label>Security Deposit (₹)</label>
+        <input type="number"
+               name="securityDeposit"
+               class="input"
+               placeholder="e.g. 10000">
+    </div>
+                            
+                        </div>
+
+
+                       
+
+                        <!-- ── NEW: Type + BHK ── -->
+                        <div class="form-grid">
+                            <div class="field">
+                                <label><i class="fa-solid fa-home"></i> Property Type</label>
+                                <select id="propertyType" name="propertyType" class="input">
+                                    <option value="Apartment">Apartment</option>
+                                    <option value="Villa">Villa</option>
+                                    <option value="House">House</option>
+                                    <option value="Studio">Studio</option>
+                                    <option value="Cottage">Cottage</option>
+                                    <option value="Homestay">Homestay</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label><i class="fa-solid fa-circle-dot"></i> Availability Status</label>
+                                <select id="propertyStatus" name="propertyStatus" class="input">
+                                    <option value="Available">Available</option>
+                                    <option value="Booked">Booked</option>
+                                    <option value="Rented">Rented</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Available From</label>
+    <input type="date"
+           name="availableFrom"
+           class="input">
+                            </div>
+                            <div class="field">
+                                <label><i class="fa-solid fa-bed"></i> BHK Configuration</label>
+                                <select id="propertyBhk" name="propertyBhk" class="input">
+                                    <option value="1BHK">1 BHK</option>
+                                    <option value="2BHK" selected>2 BHK</option>
+                                    <option value="3BHK">3 BHK</option>
+                                    <option value="4BHK">4 BHK</option>
+                                    <option value="Studio">Studio</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- ── NEW: Bathrooms + Area + Guests + Bedrooms ── -->
+                        <div class="form-grid">
+                            <div class="field">
+                                <label><i class="fa-solid fa-bath"></i> Bathrooms</label>
+                                <input type="number" name="propertyBath" id="propertyBath" class="input" placeholder="e.g. 2" min="1" max="10">
+                            </div>
+                            <div class="field">
+                                <label><i class="fa-solid fa-vector-square"></i> Area (sqft)</label>
+                                <input type="number" name="propertyArea" id="propertyArea" class="input" placeholder="e.g. 1200">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label><i class="fa-solid fa-users"></i> Max Guests</label>
+                                <input type="number" name="propertyGuests" id="propertyGuests" class="input" placeholder="e.g. 6" min="1">
+                            </div>
+                            <div class="field">
+                                <label><i class="fa-solid fa-door-closed"></i> Bedrooms</label>
+                                <input type="number" name="propertyBedrooms" id="propertyBedrooms" class="input" placeholder="e.g. 3" min="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+
+    <div class="section-label">
+        <span class="section-num">04</span>
+        Property Features
+    </div>
+
+    <div class="form-grid">
+
+        <label><input type="checkbox" name="furnished"> Furnished</label>
+
+        <label><input type="checkbox" name="parking"> Parking</label>
+
+        <label><input type="checkbox" name="wifi"> WiFi</label>
+
+        <label><input type="checkbox" name="balcony"> Balcony</label>
+
+        <label><input type="checkbox" name="ac"> Air Conditioning</label>
+
+        <label><input type="checkbox" name="lift"> Lift</label>
+
+        <label><input type="checkbox" name="pet_friendly"> Pet Friendly</label>
+
+        <label><input type="checkbox" name="power_backup"> Power Backup</label>
+
+    </div>
+
+</div>
+
+<div class="form-section">
+                        <div class="form-grid">
+                            <div class="section-label">
+                            <span class="section-num">02</span>
+                            Amenities
+                        </div>
+
+{% for amenity in amenities %}
+<label>
+
+<input type="checkbox"
+       name="amenities"
+       value="{{ amenity.id }}"
+       {% if amenity in property.amenities.all %}
+       checked
+       {% endif %}>
+
+{{ amenity.name }}
+
+</label>
+{% endfor %}
+
+</div>
+
+                    </div>
+
+                    <!-- 02 DESCRIPTION -->
+                    <div class="form-section">
+                        <div class="section-label">
+                            <span class="section-num">02</span>
+                            Description
+                        </div>
+                        <div class="field">
+                            <label><i class="fa-solid fa-align-left"></i> Tell us about the property *</label>
+                            <textarea  name="propertyDescription" id="propertyDescription" class="textarea" rows="5"
+                                placeholder="Describe the property — amenities, nearby landmarks, house rules..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 03 PHOTOS -->
+                    <div class="form-section">
+                        <div class="section-label">
+                            <span class="section-num">03</span>
+                            Photos
+                        </div>
+                        <div class="field">
+                            <label><i class="fa-solid fa-images"></i> Upload Property Images *</label>
+                            <div class="upload-box">
+                                <input type="file" name="images" id="propertyImage" accept="image/*" multiple>
+                                <div class="upload-inner">
+                                    <div class="upload-icon-wrap">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    </div>
+                                    <p class="upload-title">Drag & drop your photos here</p>
+                                    <p class="upload-sub">or <span>browse files</span> — JPG, PNG, WEBP supported</p>
+                                </div>
+                            </div>
+                            <!-- Live preview strip -->
+                            <div class="image-preview-strip" id="imagePreviewStrip" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+
+    <div class="section-label">
+        <span class="section-num">03</span>
+        Contact Information
+    </div>
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>Contact Name *</label>
+            <input type="text"
+                   name="contactName"
+                   class="input"
+                   required>
+        </div>
+
+        <div class="field">
+            <label>Contact Phone *</label>
+            <input type="text"
+                   name="contactPhone"
+                   class="input"
+                   required>
+        </div>
+
+    </div>
+
+</div>
+
+                    <!-- ACTIONS -->
+                    <div class="form-actions">
+                        <a href="{% url 'owner_dashboard' %}" class="cancel-btn">
+                            <i class="fa-solid fa-xmark"></i> Cancel
+                        </a>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fa-solid fa-plus"></i> Add Property
+                        </button>
+                    </div>
+
+                </form>
+
+                <div id="globalMsg"></div>
+
+            </div>
+
+            <!-- TIPS PANEL -->
+            <aside class="form-aside">
+
+                <div class="tips-card">
+                    <div class="tips-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h4>Tips for a great listing</h4>
+                    <ul class="tips-list">
+                        <li><i class="fa-solid fa-check"></i> Use a clear, descriptive property name</li>
+                        <li><i class="fa-solid fa-check"></i> Add the exact locality for better visibility</li>
+                        <li><i class="fa-solid fa-check"></i> Set a competitive price based on the area</li>
+                        <li><i class="fa-solid fa-check"></i> Upload at least 3 bright, clear photos</li>
+                        <li><i class="fa-solid fa-check"></i> Fill in BHK, bathrooms and area accurately</li>
+                    </ul>
+                </div>
+
+                <div class="status-guide">
+                    <h4>Status Guide</h4>
+                    <div class="status-item">
+                        <span class="dot available"></span>
+                        <div><strong>Available</strong><p>Ready to accept tenants</p></div>
+                    </div>
+                    <div class="status-item">
+                        <span class="dot booked"></span>
+                        <div><strong>Booked</strong><p>Booking confirmed, not yet occupied</p></div>
+                    </div>
+                    <div class="status-item">
+                        <span class="dot rented"></span>
+                        <div><strong>Rented</strong><p>Currently occupied by a tenant</p></div>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

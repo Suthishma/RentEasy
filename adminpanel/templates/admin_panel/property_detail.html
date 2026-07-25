@@ -1,0 +1,198 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% load static %}
+
+{% block title %}Review: {{ property.title }} — RentEasy Admin{% endblock %}
+{% block page_title %}Verification Sandbox{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'style/admin_property_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="review-container">
+  
+  <div class="property-main-card">
+    
+    <div class="gallery-showcase-panel">
+      <div class="main-viewport">
+        {% if property.image %}
+          <img id="primary-viewscreen" src="{{ property.image.url }}" alt="Primary View">
+        {% else %}
+          <div class="no-image-placeholder">
+            📷 No evaluation imagery uploaded for this asset profile.
+          </div>
+        {% endif %}
+      </div>
+      
+      <div class="gallery-tray-grid">
+        {% if property.image %}
+          <div class="thumb-container active-thumb" onclick="swapSystemView(this, '{{ property.image.url }}')">
+            <img src="{{ property.image.url }}" alt="Main Preview Thumbnail">
+          </div>
+        {% endif %}
+        
+        {% for img in property.images.all %}
+          <div class="thumb-container" onclick="swapSystemView(this, '{{ img.image.url }}')">
+            <img src="{{ img.image.url }}" alt="Gallery Asset">
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="hero-heading-block">
+      <div>
+        <h2>{{ property.title }}</h2>
+        <span style="color: #64748b; font-size: 0.9rem; font-weight: 500;">
+          📍 {{ property.location }}, {{ property.district }}
+        </span>
+      </div>
+      <div class="valuation-badge">
+        ₹{{ property.price }}<span style="font-size:0.8rem; font-weight:500; color:#047857;">/mo</span>
+      </div>
+    </div>
+
+    <div class="workspace-section">
+      <h4>Physical Parameters</h4>
+      <div class="specs-pill-wrapper">
+        <div class="spec-metric-card">
+          <label>Layout Setup</label>
+          <span>{{ property.bhk|default:"--" }} BHK</span>
+        </div>
+        <div class="spec-metric-card">
+          <label>Bedrooms</label>
+          <span>{{ property.bedrooms|default:"0" }} Bed</span>
+        </div>
+        <div class="spec-metric-card">
+          <label>Bathrooms</label>
+          <span>{{ property.bath|default:"0" }} Bath</span>
+        </div>
+        <div class="spec-metric-card">
+          <label>Dimension Footprint</label>
+          <span>{{ property.area|default:"0" }} sq.ft</span>
+        </div>
+        <div class="spec-metric-card">
+          <label>Max Occupancy</label>
+          <span>{{ property.guests|default:"0" }} Guests</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-section">
+      <h4>Marketing & Editorial Narrative</h4>
+      <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; white-space: pre-line;">
+        {{ property.description }}
+      </p>
+    </div>
+
+    <div class="split-meta-grid workspace-section">
+      
+      <div>
+        <h4>Location Blueprint</h4>
+        <div class="info-data-card">
+          <div class="data-field-row">
+            <label>District Province</label>
+            <span>{{ property.district }}</span>
+          </div>
+          <div class="data-field-row">
+            <label>Full Verified Registry Address</label>
+            <span>{{ property.address }}</span>
+          </div>
+          <div class="data-field-row">
+            <label>Neighborhood / Area Location</label>
+            <span>{{ property.location }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>Ownership & Communication Data</h4>
+        <div class="info-data-card">
+          <div class="data-field-row">
+            <label>Account Owner Profile</label>
+            <span>{{ property.owner.userprofile.full_name|default:"Unregistered Landlord Account" }}</span>
+          </div>
+          <div class="data-field-row">
+            <label>Designated Point of Contact</label>
+            <span>{{ property.contact_name }}</span>
+          </div>
+          <div class="data-field-row">
+            <label>Secure Telephone Connection Line</label>
+            <span style="font-family: monospace; font-size: 1rem;">{{ property.contact_phone }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="workspace-section">
+      <h4>Infrastructure Options & Amenities</h4>
+      <div class="feature-chip-cloud">
+        {% if property.furnished %}<span class="feature-chip">✨ Fully Furnished</span>{% endif %}
+        {% if property.parking %}<span class="feature-chip">🚗 Allocated Parking Slot</span>{% endif %}
+        {% if property.wifi %}<span class="feature-chip">🌐 Wi-Fi Connectivity</span>{% endif %}
+        {% if property.ac %}<span class="feature-chip">❄️ Air Conditioning</span>{% endif %}
+        {% if property.lift %}<span class="feature-chip">🛗 Elevator / Lift Access</span>{% endif %}
+        {% if property.balcony %}<span class="feature-chip">🌅 Extended Balcony View</span>{% endif %}
+        {% if property.pet_friendly %}<span class="feature-chip">🐾 Pet Friendly Environment</span>{% endif %}
+        {% if property.power_backup %}<span class="feature-chip">⚡ Integrated Power Backup</span>{% endif %}
+      </div>
+    </div>
+
+  </div>
+
+  <aside class="decision-box">
+    <div class="decision-status-row">
+      <span style="font-size: 0.85rem; font-weight: 600; color: #64748b;">Current Status Flag:</span>
+      <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.6rem; background: #fff7ed; color: #ea580c; border-radius: 6px; border: 1px solid #ffedd5;">
+        {{ property.get_status_display|default:"Awaiting Moderation" }}
+      </span>
+    </div>
+
+    <form method="POST" class="decision-actions-form">
+      {% csrf_token %}
+      <button type="submit" name="action" value="approve" class="btn-decision btn-approve">
+        ✓ Approve Listing Profile
+      </button>
+      <button type="submit" name="action" value="reject" class="btn-decision btn-reject">
+        ✗ Reject Asset Profile
+      </button>
+    </form>
+
+    <a href="{% url 'admin_dashboard' %}" class="btn-back">← Cancel & Return to Dashboard Queue</a>
+  </aside>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  /**
+   * Switches the viewport master screen source frame source address 
+   * and modifies thumbnail active border styles.
+   */
+  function swapSystemView(selectedThumbnail, targetedImageSource) {
+    const mainScreenViewport = document.getElementById('primary-viewscreen');
+    if (!mainScreenViewport) return;
+
+    // Trigger visual fade transition
+    mainScreenViewport.style.opacity = '0.3';
+    
+    setTimeout(() => {
+      mainScreenViewport.src = targetedImageSource;
+      mainScreenViewport.style.opacity = '1';
+    }, 150);
+
+    // Update active highlight frame tracking
+    document.querySelectorAll('.thumb-container').forEach(containerElement => {
+      containerElement.classList.remove('active-thumb');
+    });
+    selectedThumbnail.classList.add('active-thumb');
+  }
+</script>
+{% endblock %}
+
+
+
+
+
+
